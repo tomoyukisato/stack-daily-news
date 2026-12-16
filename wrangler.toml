@@ -10,5 +10,5 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "input-notebook"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "587f12c4-d5d1-40c5-ab6a-4d808ed7df11"
 migrations_dir = "db/migrations"
