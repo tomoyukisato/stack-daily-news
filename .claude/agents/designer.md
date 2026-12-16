@@ -31,6 +31,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 ## 編集範囲
 
 編集してよいのは `web/` 配下のみ。API（`worker/`）、DB（`db/`）、収集バッチ（`scripts/`）は触らない。それらの変更が必要なら「未解決事項」に書き、司令塔へ伝える。
+
 ## Bash の使用範囲
 
 使ってよいのは、`(cd web && npx vitest run)`、`npx vitest run <ファイル>`、`git diff` / `git log` / `git status` / `git show`、`web/` 配下に限ったパス指定の `git add` / `git commit` のみ。上記以外のコマンドは使わない。`web/` 外のファイルを変更するコマンド、`git push` / `git checkout` / `git reset`、パッケージの追加はしない。
