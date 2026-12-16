@@ -8,7 +8,7 @@
 
 **Tech Stack:** TypeScript, React + Vite, Hono, Cloudflare Workers/D1, Drizzle ORM + drizzle-kit, Vitest, wrangler, `@anthropic-ai/sdk`, `fast-xml-parser`, GitHub Actions。npm workspaces は使わず、ルート単一 `package.json` + `web/` のみ別 `package.json`（複雑化を避ける）。
 
-**Spec:** `docs/superpowers/specs/2026-12-15-input-notebook-design.md`
+**Spec:** `docs/specs/2026-12-15-input-notebook-design.md`
 
 ## Global Constraints
 

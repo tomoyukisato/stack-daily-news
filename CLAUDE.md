@@ -6,12 +6,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 基本ベースを実装済み（ブランチ `initial-build`）。ローカルのテストと `wrangler dev` での動作は確認済み。**実キーでの収集（`npm run collect`）、実デプロイ、GitHub Actions の実行は未確認**（認証情報が必要）。
 
-- 設計書: `docs/superpowers/specs/2026-12-15-input-notebook-design.md`
-- 実装計画: `docs/superpowers/plans/2026-12-15-initial-build.md`
+- 設計書: `docs/specs/2026-12-15-input-notebook-design.md`
+- 実装計画: `docs/plans/2026-12-15-initial-build.md`
 - 経緯: `docs/2026-12-15-session-summary.md`
 - 手順: `README.md`
 
-ドキュメントは日本語。設計書・計画とコードが食い違ったら、勝手に直さずユーザーに確認する。
+ドキュメントは日本語。設計書は `docs/specs/`、実装計画は `docs/plans/` に置く（skills の既定の `docs/superpowers/` は使わない）。設計書・計画とコードが食い違ったら、勝手に直さずユーザーに確認する。
 
 ## Architecture（計画上の構成）
 

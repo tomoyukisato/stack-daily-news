@@ -3,7 +3,7 @@
 プロレスと技術ニュースのRSSを週1回集めて、Claude APIで要約し、ダイジェストとして読むための個人用アプリ。
 フロント・API・DBはすべてCloudflare（1つのWorkerが静的アセットと `/api/*` を配信）、収集バッチはGitHub Actionsで週次実行する。
 
-設計: [docs/superpowers/specs/2026-12-15-input-notebook-design.md](docs/superpowers/specs/2026-12-15-input-notebook-design.md)
+設計: [docs/specs/2026-12-15-input-notebook-design.md](docs/specs/2026-12-15-input-notebook-design.md)
 
 ## ローカル開発
 

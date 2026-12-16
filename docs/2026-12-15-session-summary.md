@@ -10,7 +10,7 @@
    - ポートフォリオとして見せられるものにする。
 4. 作り方を3案（A: 縦に薄く通す / B: 見た目を先に作る / C: 全機能を一度に作る）から検討し、**A案に決定**した。
 5. Cloudflareの無料枠で動かせるか確認した。Claude APIの要約費用以外は無料枠に収まる見込み。ただし数字は記憶ベースのため、実装時に公式で再確認する。
-6. 設計書を作成した → [specs/2026-12-15-input-notebook-design.md](superpowers/specs/2026-12-15-input-notebook-design.md)（状態: 承認待ち）
+6. 設計書を作成した → [specs/2026-12-15-input-notebook-design.md](specs/2026-12-15-input-notebook-design.md)（状態: 承認待ち）
 
 ## 決定事項
 

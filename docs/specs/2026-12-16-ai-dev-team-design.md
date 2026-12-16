@@ -54,6 +54,15 @@ CLAUDE.md          「開発体制」節を追記（役割一覧・使い分け�
 
 各 agent ファイルは、役割・使うツール・入力（Issue番号、対象タスク）・出力形式・触らない範囲を書く。プロジェクト規約は CLAUDE.md を読むよう指示し、重複させない。
 
+## ドキュメントの置き場所（skills 非依存）
+
+```
+docs/specs/   設計書（日付-トピック-design.md）。Issue に収まらない設計のみ。Issue からリンクする
+docs/plans/   実装計画
+docs/adr/     設計判断の記録（任意）
+```
+CLAUDE.md に出力先を明記し、skills の既定（`docs/superpowers/`）より優先させる。`.superpowers/` は skills の内部作業用なので改名せず gitignore のまま。機能ごとの要求・受け入れ条件・タスクは Issue が持つ。
+
 ## フロー（ticket-flow）
 
 1. **起票**: 要求を聞き、`write-issue` で Issue 本文（要求・受け入れ条件・設計方針・タスク）を作る。
