@@ -17,7 +17,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 1つのCloudflare Workerが、静的アセット（`web/dist`）と Hono の `/api/*` を配信する。収集バッチは Worker とは別系統で、GitHub Actions が週次実行する。
 
-本番デプロイは `npm run deploy`（ローカル）または Actions の `deploy`（手動実行。タスク3後は main への push でも）。
+本番デプロイは `npm run deploy`（ローカル）または Actions の `deploy`（手動実行。main への push トリガーは未導入、Issue #3）。
 
 - `web/` React + Vite（TS）。ダイジェスト画面のみ。メモ・ネタ帳ボタンは配置だけ（disabled）。
 - `worker/` Hono API（読み取り専用）。`createApp(db)` はDBを注入する形にして、テストでは better-sqlite3 を渡す。
