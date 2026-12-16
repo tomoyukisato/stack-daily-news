@@ -1,0 +1,6 @@
+[
+  { "name": "Google News: プロレス", "url": "https://news.google.com/rss/search?q=%E3%83%97%E3%83%AD%E3%83%AC%E3%82%B9&hl=ja&gl=JP&ceid=JP:ja", "channel": "wrestling" },
+  { "name": "Zenn: Claude", "url": "https://zenn.dev/topics/claude/feed", "channel": "ai-dev" },
+  { "name": "Zenn: Cloudflare", "url": "https://zenn.dev/topics/cloudflare/feed", "channel": "ai-dev" },
+  { "name": "はてなブックマーク: テクノロジー", "url": "https://b.hatena.ne.jp/hotentry/it.rss", "channel": "other" }
+]
