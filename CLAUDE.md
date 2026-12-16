@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-基本ベースを実装済み（ブランチ `initial-build`）。ローカルのテストと `wrangler dev` での動作は確認済み。**実キーでの収集（`npm run collect`）、実デプロイ、GitHub Actions の実行は未確認**（認証情報が必要）。
+基本ベースを実装済み。ローカルのテストと `wrangler dev` での動作は確認済み。**本番 Cloudflare へは手動デプロイ済み**（https://input-notebook.stack-daily-news.workers.dev）。**実キーでの収集（`npm run collect`）と GitHub Actions の実行は未確認**（認証情報が必要）。
 
 - 設計書: `docs/specs/2026-12-15-input-notebook-design.md`
 - 実装計画: `docs/plans/2026-12-15-initial-build.md`
@@ -16,6 +16,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Architecture（計画上の構成）
 
 1つのCloudflare Workerが、静的アセット（`web/dist`）と Hono の `/api/*` を配信する。収集バッチは Worker とは別系統で、GitHub Actions が週次実行する。
+
+本番デプロイは `npm run deploy`（ローカル）または Actions の `deploy`（手動実行。main への push トリガーは未導入、Issue #3）。
 
 - `web/` React + Vite（TS）。ダイジェスト画面のみ。メモ・ネタ帳ボタンは配置だけ（disabled）。
 - `worker/` Hono API（読み取り専用）。`createApp(db)` はDBを注入する形にして、テストでは better-sqlite3 を渡す。
@@ -62,4 +64,6 @@ npx wrangler d1 migrations apply <db> --local
 npx wrangler dev                           # Worker + API（:8787）。web は cd web && npx vite（:5173、/api を :8787 へproxy）
 npx tsx scripts/collect.ts                 # 収集バッチを手元実行（.env 必須）
 npx wrangler deploy --dry-run
+npm run deploy                             # 本番デプロイ（test → web build → 本番D1マイグレーション → wrangler deploy）
+npm run db:migrate:remote                  # 本番D1へマイグレーション適用のみ
 ```
