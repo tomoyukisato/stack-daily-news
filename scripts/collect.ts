@@ -18,6 +18,8 @@ export interface Store {
   existingHashes(hashes: string[]): Promise<Set<string>>;
   insertArticle(row: ArticleRow): Promise<void>;
   upsertDigest(weekStart: string, overview: string): Promise<void>;
+  /** titles of stored articles with fromIso <= published_at < toIso, oldest first */
+  titlesBetween(fromIso: string, toIso: string): Promise<string[]>;
 }
 
 export interface CollectDeps {
@@ -35,6 +37,7 @@ export interface CollectResult {
   skipped: number;
   failedFeeds: string[];
   failedArticles: number;
+  failedOverviews: number;
 }
 
 export function mondayOf(d: Date): string {
@@ -45,7 +48,7 @@ export function mondayOf(d: Date): string {
 
 export async function runCollect(deps: CollectDeps): Promise<CollectResult> {
   const { feeds, fetchText, client, model, store, now, maxPerFeed = 10 } = deps;
-  const result: CollectResult = { added: 0, skipped: 0, failedFeeds: [], failedArticles: 0 };
+  const result: CollectResult = { added: 0, skipped: 0, failedFeeds: [], failedArticles: 0, failedOverviews: 0 };
   const seen = new Set<string>();
   const candidates: { feed: Feed; url: string; title: string; publishedAt: string; hash: string }[] = [];
 
@@ -65,7 +68,7 @@ export async function runCollect(deps: CollectDeps): Promise<CollectResult> {
   }
 
   const existing = await store.existingHashes(candidates.map((c) => c.hash));
-  const addedTitles: string[] = [];
+  const touchedWeeks = new Set<string>();
   for (const c of candidates) {
     if (existing.has(c.hash)) {
       result.skipped++;
@@ -85,17 +88,34 @@ export async function runCollect(deps: CollectDeps): Promise<CollectResult> {
         whyImportant: s.whyImportant,
       });
       result.added++;
-      addedTitles.push(c.title);
+      touchedWeeks.add(mondayOf(new Date(c.publishedAt)));
     } catch (e) {
       console.error(`article failed: ${c.url}: ${(e as Error).message}`);
       result.failedArticles++;
     }
   }
 
-  if (addedTitles.length) {
-    await store.upsertDigest(mondayOf(now), await weeklyOverview(client, model, addedTitles));
+  // 週の総括は、その週に公開された保存済み記事すべてから作り直す（週は記事の公開日で決める）
+  for (const weekStart of touchedWeeks) {
+    try {
+      const from = new Date(`${weekStart}T00:00:00.000Z`);
+      const to = new Date(from.getTime() + 7 * 24 * 3600 * 1000);
+      const titles = await store.titlesBetween(from.toISOString(), to.toISOString());
+      await store.upsertDigest(weekStart, await weeklyOverview(client, model, titles));
+    } catch (e) {
+      console.error(`overview failed: ${weekStart}: ${(e as Error).message}`);
+      result.failedOverviews++;
+    }
   }
   return result;
+}
+
+/** 0 = 正常。要約が全滅（APIキー/モデル誤り等）や総括の失敗でもActionsを赤にする。 */
+export function exitCodeFor(r: CollectResult, feedCount: number): number {
+  if (feedCount > 0 && r.failedFeeds.length === feedCount) return 1;
+  if (r.added === 0 && r.failedArticles > 0) return 1;
+  if (r.failedOverviews > 0) return 1;
+  return 0;
 }
 
 async function main() {
@@ -122,7 +142,7 @@ async function main() {
     now: new Date(),
   });
   console.log(JSON.stringify(res));
-  if (res.failedFeeds.length === feeds.length) process.exitCode = 1;
+  process.exitCode = exitCodeFor(res, feeds.length);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

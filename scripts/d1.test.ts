@@ -34,6 +34,14 @@ describe("createD1Store", () => {
     expect(calls[0].body.sql).toMatch(/digests/);
   });
 
+  it("titlesBetween selects titles in the half-open range with bound params", async () => {
+    const { fn, calls } = fakeFetch([[{ title: "a" }, { title: "b" }]]);
+    const titles = await createD1Store(env, fn).titlesBetween("2026-12-14T00:00:00.000Z", "2026-12-21T00:00:00.000Z");
+    expect(titles).toEqual(["a", "b"]);
+    expect(calls[0].body.params).toEqual(["2026-12-14T00:00:00.000Z", "2026-12-21T00:00:00.000Z"]);
+    expect(calls[0].body.sql).toMatch(/published_at >= \? and published_at < \?/);
+  });
+
   it("throws when the API reports failure", async () => {
     const fn = (async () => new Response(JSON.stringify({ success: false, errors: [{ message: "bad" }] }), { status: 400 })) as any;
     await expect(createD1Store(env, fn).upsertDigest("w", "o")).rejects.toThrow(/bad/);

@@ -4,11 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Status
 
-設計段階。コードはまだ無く、`docs/` に設計書と実装計画があるだけ（2026-12-15時点）。実装は計画に沿って進める。
+基本ベースを実装済み（ブランチ `initial-build`）。ローカルのテストと `wrangler dev` での動作は確認済み。**実キーでの収集（`npm run collect`）、実デプロイ、GitHub Actions の実行は未確認**（認証情報が必要）。
 
-- 設計書: `docs/superpowers/specs/2026-12-15-input-notebook-design.md`（インプット帳、仮称。状態: 承認待ち）
-- 実装計画: `docs/superpowers/plans/2026-12-15-initial-build.md`（6タスク。Task順に実装）
+- 設計書: `docs/superpowers/specs/2026-12-15-input-notebook-design.md`
+- 実装計画: `docs/superpowers/plans/2026-12-15-initial-build.md`
 - 経緯: `docs/2026-12-15-session-summary.md`
+- 手順: `README.md`
 
 ドキュメントは日本語。設計書・計画とコードが食い違ったら、勝手に直さずユーザーに確認する。
 
@@ -19,7 +20,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `web/` React + Vite（TS）。ダイジェスト画面のみ。メモ・ネタ帳ボタンは配置だけ（disabled）。
 - `worker/` Hono API（読み取り専用）。`createApp(db)` はDBを注入する形にして、テストでは better-sqlite3 を渡す。
 - `db/schema.ts` Drizzle のスキーマが唯一の定義元。マイグレーションは `db/migrations`。
-- `scripts/collect.ts` `feeds.json` を読む → RSS取得 → URLのSHA-256で重複除去 → Claude APIで要約 → D1へ保存。D1書き込みは Cloudflare REST API 経由（Actionsのシークレットで認証）。
+- `scripts/collect.ts` `feeds.json` を読む（週の総括は、その週に公開された保存済み記事すべてから作り直す。週は月曜始まり・UTC） → RSS取得 → URLのSHA-256で重複除去 → Claude APIで要約 → D1へ保存。D1書き込みは Cloudflare REST API 経由（Actionsのシークレットで認証）。
 - `feeds.json` 購読RSS。チャンネル（`wrestling` / `ai-dev` / `other`）はフィードごとの固定値で、記事内容からは判定しない。
 
 ## 守るべき決まり
@@ -32,8 +33,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-計画上のコマンド。Task 1〜5 の完了後に有効になる。実装で変わったら更新すること。
-
 ```bash
 npm test                                   # root: db / worker / scripts のテスト（Vitest）
 npx vitest run worker/routes.test.ts       # 単一ファイル
@@ -45,7 +44,3 @@ npx wrangler dev                           # Worker + API（:8787）。web は c
 npx tsx scripts/collect.ts                 # 収集バッチを手元実行（.env 必須）
 npx wrangler deploy --dry-run
 ```
-
-## ブランチ
-
-現在 `master`、コミット無し。計画の Task 1 で `main` に改名する前提。

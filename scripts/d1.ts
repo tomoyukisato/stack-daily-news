@@ -45,6 +45,13 @@ export function createD1Store(env: D1Env, fetchFn: FetchFn = fetch): Store {
         [r.urlHash, r.url, r.title, r.source, r.channel, r.publishedAt, r.summary, r.keyPoints, r.whyImportant, new Date().toISOString()],
       );
     },
+    async titlesBetween(fromIso, toIso) {
+      const rows = await query(
+        "select title from articles where published_at >= ? and published_at < ? order by published_at",
+        [fromIso, toIso],
+      );
+      return rows.map((r) => r.title);
+    },
     async upsertDigest(weekStart, overview) {
       await query(
         `insert into digests (week_start, overview, created_at) values (?, ?, ?)
