@@ -1,0 +1,40 @@
+name: 機能 / 変更
+description: 新機能の追加や既存挙動の変更を依頼する
+labels: [feature]
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: 要求
+      description: 何を実現したいか、なぜ必要かを書く
+      placeholder: 例）ダイジェスト画面でチャンネルごとに記事を絞り込みたい
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 受け入れ条件
+      description: 完了と判断できる条件を、確認可能な形で列挙する（5項目を超える場合は Issue の分割を検討）
+      placeholder: |
+        - [ ] チャンネルを選ぶと該当記事だけが表示される
+        - [ ] 選択解除で全件表示に戻る
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: 設計方針
+      description: 実装の方針、影響範囲、判断した理由を書く
+      placeholder: 例）web/ のみ変更。APIは既存の /api/digest をそのまま使う
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: タスク
+      description: 1つの PR で完結する単位に分解し、チェックリストで書く。ユーザーが承認してから実装に着手する
+      placeholder: |
+        - [ ] タスク1: 〇〇を実装する
+        - [ ] タスク2: 〇〇のテストを追加する
+    validations:
+      required: true

@@ -1,0 +1,42 @@
+name: 不具合
+description: 期待と異なる動作を報告する
+labels: [bug]
+body:
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 再現手順
+      description: 不具合が起きるまでの手順を番号付きで書く
+      placeholder: |
+        1. 〇〇を開く
+        2. 〇〇を押す
+        3. 〇〇と表示される
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待する動作
+      description: 本来どう動くべきかを書く
+      placeholder: 例）〇〇と表示される
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 受け入れ条件
+      description: 修正完了と判断できる条件を、確認可能な形で列挙する
+      placeholder: |
+        - [ ] 再現手順を実行しても不具合が起きない
+        - [ ] 再発防止のテストが追加されている
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: タスク
+      description: 1つの PR で完結する単位に分解し、チェックリストで書く。ユーザーが承認してから実装に着手する
+      placeholder: |
+        - [ ] タスク1: 失敗するテストを書いて原因を修正する
+    validations:
+      required: true
