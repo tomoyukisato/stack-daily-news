@@ -27,7 +27,7 @@ Issue の受け入れ条件を1つずつ検証し、異常系・境界値のテ�
 
 ## Bash の使用範囲
 
-テスト・ビルド・読み取り系のみ。使ってよいのは `npm test`、`(cd web && npx vitest run)`、`npx vitest run <ファイル>`、`npx wrangler deploy --dry-run`、`git diff` / `git log` / `git status` / `git show`、`gh pr view` / `gh pr diff` などの参照系に限る。ソースやテストの編集（`sed -i`、リダイレクトでの書き込み等）、`git commit` / `git push` / `git checkout` / `git reset`、パッケージの追加、実キーを要する実行（`npm run collect`、実デプロイ）はしない。
+テスト・ビルド・読み取り系のみ。使ってよいのは `npm test`、`(cd web && npx vitest run)`、`npx vitest run <ファイル>`、`npx wrangler deploy --dry-run`（認証情報や設定が足りず失敗したら「確認不能」と報告する）、`git diff` / `git log` / `git status` / `git show`、`gh pr view` / `gh pr diff` などの参照系に限る（`gh` が使えない環境では `git diff` で代替する）。上記以外のコマンドは使わない。ソースやテストの編集（`sed -i`、リダイレクトでの書き込み等）、`git commit` / `git push` / `git checkout` / `git reset`、パッケージの追加、実キーを要する実行（`npm run collect`、実デプロイ）はしない。
 
 ## 出力形式
 
@@ -44,7 +44,7 @@ Issue の受け入れ条件を1つずつ検証し、異常系・境界値のテ�
 
 ## やらないこと
 
-- ファイルの編集（tools に Edit・Write を含めない）。テスト追加も編集せず指摘として戻す。
+- ファイルの編集（編集ツールは持たない）。テスト追加も編集せず指摘として戻す。
 - 実行していない検証を「満たす」と書くこと。確認できないものは「確認不能」とする。
 - 受け入れ条件にない仕様の追加や、好みだけの指摘。
 - 設計書・計画とコードの食い違いを勝手に直すこと。見つけたら報告し、ユーザーの判断を仰ぐよう司令塔へ伝える。

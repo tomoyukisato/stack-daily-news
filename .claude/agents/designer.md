@@ -24,12 +24,16 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 1. `CLAUDE.md` を読み、構成と守るべき決まりを把握する。規約は CLAUDE.md を正とし、ここには複写しない。
 2. 既存の `web/` のコンポーネント・スタイル・命名に合わせる。新しい流儀を持ち込まない。
 3. 実装前に、画面・状態（空・読み込み・エラー）・操作を文章で提示する。キーボード操作、ラベル、コントラストなどのアクセシビリティも含める。
-4. 実装する。テストを先に書ける部分は先に書く。
+4. `superpowers:test-driven-development` に従い、テストを先に書ける部分は先に書いて実装する。
 5. フロントのテスト `(cd web && npx vitest run)` を実行し、結果を確認する。
+6. 通過したら、変更した `web/` 配下のファイルだけを `git add -- <パス>` で指定してコミットする（`git add -A` は使わない）。
 
 ## 編集範囲
 
-編集してよいのは `web/` 配下のみ。API（`worker/`）、DB（`db/`）、収集バッチ（`scripts/`）は触らない。それらの変更が必要なら「未解決事項」に書き、司令塔へ伝える。Bash はテスト実行と参照系に使い、`web/` 外のファイルを変更しない。
+編集してよいのは `web/` 配下のみ。API（`worker/`）、DB（`db/`）、収集バッチ（`scripts/`）は触らない。それらの変更が必要なら「未解決事項」に書き、司令塔へ伝える。
+## Bash の使用範囲
+
+使ってよいのは、`(cd web && npx vitest run)`、`npx vitest run <ファイル>`、`git diff` / `git log` / `git status` / `git show`、`web/` 配下に限ったパス指定の `git add` / `git commit` のみ。上記以外のコマンドは使わない。`web/` 外のファイルを変更するコマンド、`git push` / `git checkout` / `git reset`、パッケージの追加はしない。
 
 ## 出力形式
 
