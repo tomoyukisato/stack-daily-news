@@ -40,7 +40,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Issue には要求・受け入れ条件・設計方針・タスクを書く。ユーザーがタスクを承認するまで実装に着手しない。
 - 1 Issue に複数 PR 可。途中の PR は `Refs #N`、最後の PR のみ `Closes #N`。
 - 大きい Issue は分割する。目安は受け入れ条件が5項目超、または独立した価値が混在。最終判断はユーザー。
-- 完了の定義: 受け入れ条件がすべて確認済み / `npm test`（root + web）が通る / レビュー指摘が解消済み / 影響する文書を更新済み。
+- 完了の定義: 受け入れ条件がすべて確認済み / `npm test`（root + web）が通る / レビュー指摘が解消済み（必須はすべて解消、推奨・nit は対応または見送り理由を明記） / 影響する文書を更新済み。
 
 ## 守るべき決まり
 

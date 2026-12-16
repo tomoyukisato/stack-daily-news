@@ -10,17 +10,18 @@ description: Issue 起点で機能開発・不具合対応を進める全体フ�
 ## フロー
 
 1. **起票**: `write-issue` で Issue 本文（要求・受け入れ条件・設計方針・タスク）を作る。
-2. **設計**: `architect`（設計方針・影響範囲・タスク分解）。UI があれば `designer`（画面・操作）。`write-issue` が既に `architect` を呼んでいる場合はその出力を再利用する（二重に呼ばない）。
+2. **設計**: `architect`（設計方針・影響範囲・タスク分解）。UI があれば `designer` に「提案モード」を依頼する（承認前なので編集させない）。その `### UI 提案` は Issue の設計方針へ転記する。`write-issue` が既に `architect` を呼んでいる場合はその出力を再利用する（二重に呼ばない）。
 3. **分割判断**: 受け入れ条件が5項目超、または独立した価値が混在するなら分割案を出す。最終判断はユーザー。
 4. **合意ゲート**: Issue のタスクをユーザーが承認するまで実装に着手しない。
-5. **実装**: `programmer` がタスク1つずつ TDD で実装（`superpowers:test-driven-development`）。設計メモとタスクを渡す。`web/` の見た目は `designer`。
+5. **実装**: 実装前に Issue/PR 用のブランチを作る（main に直接コミットしない）。`programmer` がタスク1つずつ TDD で実装（`superpowers:test-driven-development`）。Issue 本文と「ユーザーが承認済み」である旨、設計メモ、タスクを渡す（agent の前提確認を通すため）。`web/` の見た目は `designer`（実装モード）。
 6. **検証**: `qa` に差分と受け入れ条件を渡し、条件ごとの判定を得る。テスト追加が必要なら programmer へ戻す。
-7. **レビュー**: `reviewer` に差分と受け入れ条件を渡し、指摘を得る（`superpowers:requesting-code-review`）。指摘は programmer に戻して解消する。
+7. **レビュー**: `reviewer` に差分と受け入れ条件を渡し、指摘を得る。レビューは `reviewer` エージェントを使う。`superpowers:requesting-code-review` は観点の参考にとどめ、別のレビュアーを重ねて起動しない。指摘は programmer に戻して解消する。
+   - 指摘・不足を programmer / designer で直したら、該当する qa / reviewer を再実行する。
 8. **完了**: `open-pr` で PR を作る。
 
 ## 複数 PR
 
-1 Issue に複数 PR 可。途中の PR は `Refs #N`、最後の PR のみ `Closes #N`。
+1 Issue に複数 PR 可。途中の PR は `Refs #N`、最後の PR のみ `Closes #N`。Issue に PR が複数あるときは PR ごとに 5〜8 を繰り返す。push は原則ユーザーが行う（行う場合は司令塔がユーザーの了解を得る）。
 
 ## 省略規則
 
@@ -30,5 +31,5 @@ description: Issue 起点で機能開発・不具合対応を進める全体フ�
 
 - 受け入れ条件がすべて確認済み
 - `npm test`（root + web）が通る
-- レビュー指摘が解消済み
+- レビュー指摘が解消済み（必須はすべて解消、推奨・nit は対応または見送り理由を明記）
 - 影響する文書（CLAUDE.md / README / 設計書）を更新済み
