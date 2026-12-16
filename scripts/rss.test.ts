@@ -26,6 +26,11 @@ describe("parseFeed", () => {
     ]);
   });
 
+  it("decodes numeric character references in titles", () => {
+    const xml = '<rss version="2.0"><channel><item><title>&#x30B3;&#x30FC;&#12489; &amp; Co</title><link>https://e.com/x</link></item></channel></rss>';
+    expect(parseFeed(xml, fetchedAt)[0].title).toBe("コード & Co");
+  });
+
   it("throws on non-feed input", () => {
     expect(() => parseFeed("<html><body>nope</body></html>", fetchedAt)).toThrow();
   });
