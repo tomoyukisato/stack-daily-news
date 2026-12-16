@@ -47,3 +47,15 @@ set -a && . ./.env && set +a && npm run collect
 ## 公開方針
 
 閲覧は公開。書き込み系（将来のメモ・ネタ帳）は本人のみに制限する。方式（Cloudflare Access か簡易トークン）は書き込み機能を作る時に決める。
+
+## GitHub 連携の準備
+
+Issue / PR を使う開発フロー（[CLAUDE.md](CLAUDE.md) の「開発体制」）のための準備。`gh` が使えるようになるまでは、`write-issue` / `open-pr` は Markdown を出力するので、GitHub に貼って使う。
+
+1. remote を確認する: `git remote -v`。未設定なら `git remote add origin <URL>` を実行する。その後 `git push -u origin <ブランチ名>`
+2. `gh`（GitHub CLI）を導入し、`gh auth login` でログインする
+3. ラベルを作る（既存でも失敗しないよう `--force`。`bug` は新規リポジトリに既定である）
+   ```bash
+   gh label create feature --force
+   gh label create bug --force
+   ```
