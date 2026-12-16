@@ -7,6 +7,8 @@
     "dev": "wrangler dev",
     "db:migrate:local": "wrangler d1 migrations apply input-notebook --local",
     "db:seed:local": "wrangler d1 execute input-notebook --local --file=db/seed.sql",
+    "db:migrate:remote": "wrangler d1 migrations apply input-notebook --remote",
+    "deploy": "npm test && npm --prefix web run build && npm run db:migrate:remote && wrangler deploy",
     "collect": "tsx scripts/collect.ts"
   },
   "dependencies": {

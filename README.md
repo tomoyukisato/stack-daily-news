@@ -29,14 +29,58 @@ cp .env.example .env   # 4つの値を入れる
 set -a && . ./.env && set +a && npm run collect
 ```
 
-## デプロイ（初回）
+## デプロイ
+
+本番: https://input-notebook.stack-daily-news.workers.dev
+
+### 初回セットアップ（実施済み）
+
+本番の D1 作成と [wrangler.toml](wrangler.toml) への `database_id` 設定は実施済み。新しい環境で作り直す場合のみ、次を行う。
 
 1. `npx wrangler login`
-2. `npx wrangler d1 create input-notebook` → 出力された `database_id` を [wrangler.toml](wrangler.toml) に書く（現在はローカル用のダミー値）
-3. `npx wrangler d1 migrations apply input-notebook --remote`
-4. `npm --prefix web run build && npx wrangler deploy`
-5. GitHub の Settings → Secrets に `ANTHROPIC_API_KEY` / `CLOUDFLARE_API_TOKEN`（D1編集権限）/ `CLOUDFLARE_ACCOUNT_ID` / `D1_DATABASE_ID` を登録
-6. Actions の `collect` を手動実行（workflow_dispatch）して動作確認
+2. `npx wrangler d1 create input-notebook` → 出力された `database_id` を [wrangler.toml](wrangler.toml) に書く
+
+### 通常のデプロイ（ローカル）
+
+```bash
+npm run deploy
+```
+
+テスト → web ビルド → 本番D1へマイグレーション適用 → `wrangler deploy` を順に実行する。
+
+- 前提: `npm ci && npm --prefix web ci` 済み、`npx wrangler login` 済み。
+- main が最新で、未コミットの変更がない状態で実行する。
+- ローカルでは wrangler の確認プロンプトが安全弁になる。
+- マイグレーションだけ適用する場合は `npm run db:migrate:remote`。
+
+### CI のデプロイ（`deploy` ワークフロー）
+
+Actions の `deploy` を手動実行（workflow_dispatch）する。main ブランチ以外では何もしない。`environment: production` の Secret を使う。今後、main への push でも起動するようにする予定（別タスク）。将来、environment に必須レビュアーを足せば承認ゲートにできる。
+
+### Secrets
+
+| 名前 | 用途 |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | デプロイ用: Workers の編集（Workers Scripts Edit）と D1 の編集（D1 Edit）権限 |
+| `CLOUDFLARE_ACCOUNT_ID` | アカウントID |
+
+権限名は Cloudflare 公式（API トークンの権限一覧）で確認済みだが、`wrangler deploy` が追加で要求する権限（例: Workers の静的アセット配信に関わるもの）の有無は公式で要確認。実行して権限不足のエラーが出たら追加する。
+
+`deploy` 用には別のトークンを作り、GitHub の Settings → Environments → `production` → Secrets に上の2つを登録する。`collect` 用の最小権限トークン（リポジトリ Secrets）は変えない。
+
+### マイグレーションの方針
+
+マイグレーションは追加のみが原則。破壊的変更（列・テーブルの削除や型変更）は2回のリリースに分ける（先にコードを新構造へ対応させてデプロイ、次のリリースで削除）。
+
+### 戻し方
+
+- Worker: `npx wrangler rollback [VERSION_ID]`（省略すると1つ前のバージョン）。新しいデプロイとして直前バージョンが100%で有効になる。D1 の中身は戻らない。制限（対象は直近100バージョンなど）は[公式](https://developers.cloudflare.com/workers/configuration/versions-and-deployments/rollbacks/)を参照。
+- D1: Time Travel で時点を指定して復元する（`wrangler d1 time-travel restore input-notebook --timestamp=...`。保存期間は Free で7日、Paid で30日）。復元は DB を上書きするため破壊的。オプションの現行仕様は[公式](https://developers.cloudflare.com/d1/reference/time-travel/)で要確認。
+
+## 収集バッチ用の GitHub 設定
+
+1. GitHub の Settings → Secrets（リポジトリ）に `ANTHROPIC_API_KEY` / `CLOUDFLARE_API_TOKEN`（D1編集権限）/ `CLOUDFLARE_ACCOUNT_ID` / `D1_DATABASE_ID` を登録
+2. Actions の `collect` を手動実行（workflow_dispatch）して動作確認
 
 ## 無料枠（Cloudflare公式で確認、2026-12-16）
 
